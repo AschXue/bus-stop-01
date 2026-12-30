@@ -4,24 +4,31 @@ import { fileURLToPath } from "node:url";
 
 // Your Bus Drove Right Past Your Stop — one-sentence excuse, spoken by
 // the bus itself, in first person, to the rider it just sailed past.
-// The excuse is physical, not traffic: a three-tier wedding cake was
-// left on the back seat two stops ago, so braking honestly would send
-// the bride and groom through the rear window. One concrete prop, one
-// confession, punchline in the final clause.
+// V2, after a median R1: sharper and more specific. The bus admits it
+// saw the wave, then blames one concrete passenger prop with a seat
+// anchor — a humming box marked LIVE BEES in row four — and closes on
+// the reframe: it will not test that label with its brakes. Defensive,
+// embarrassed, and the excuse is causal: braking is the one thing it
+// refuses to do, so the stop was never really an option.
 const line: string =
-  "I saw you waving, honestly, but someone left a three-tier wedding " +
-  "cake on my back seat two stops ago and I have been driving ever " +
-  "since like a hearse in a hurry, because one honest brake and the " +
-  "bride and groom were going through my rear window.";
+  "I saw you waving, honestly, but the man in row four is holding a " +
+  "humming box marked LIVE BEES, and I have decided, as a bus, not " +
+  "to test that label with my brakes.";
 
 // Gate check before writing: 1-280 UTF-8 chars, not whitespace, and
 // exactly one sentence — a single ender, at the very end, with no
 // internal sentence punctuation that could read as a second sentence.
+// Also guard the joke's shape: single spaces only, and 20-35 words so
+// the line stays a tight one-liner rather than a rambling apology.
 const enders: number = (line.match(/[.!?]/g) ?? []).length;
 const bytes: number = Buffer.byteLength(line, "utf8");
+const words: number = line.split(" ").length;
 if (
   line.trim() !== line ||
   line.includes("\n") ||
+  line.includes("  ") ||
+  words < 20 ||
+  words > 35 ||
   line.length < 1 ||
   line.length > 280 ||
   bytes > 280 ||
@@ -29,7 +36,7 @@ if (
   !line.endsWith(".")
 ) {
   throw new Error(
-    `entry must be one sentence of 1-280 chars, got ${line.length} chars, ${bytes} bytes and ${enders} enders`,
+    `entry must be one sentence of 1-280 chars and 20-35 words, got ${line.length} chars, ${bytes} bytes, ${words} words and ${enders} enders`,
   );
 }
 
